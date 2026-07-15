@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tian Sang - ML Engineer &amp; Researcher · Atomistic Simulation</title>
+<meta name="description" content="Tian Sang: MS Computer Science + PhD candidate (Materials Science) at USC building machine-learned interatomic potentials, deep RL for molecular dynamics, RAG systems, and HPC tooling. Open to 2027 intern/full-time roles in ML engineering & research.">
+<link rel="canonical" href="https://tians302.github.io/">
+<meta property="og:title" content="Tian Sang - ML Engineer & Researcher">
+<meta property="og:description" content="Machine-learned interatomic potentials, deep RL for molecular dynamics, multilingual RAG, and HPC tooling. PhD candidate at USC, validated at Oak Ridge National Laboratory.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tians302.github.io/">
+<meta property="og:image" content="https://tians302.github.io/assets/minimap_preview_paths.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,600;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#EEF3F8;            /* light blue-gray base */
+    --bg-soft:#E5EDF5;
+    --card:#FFFFFF;
+    --ink:#1B2A38;
+    --ink-soft:#52687C;
+    --teal:#2C7AB8;          /* primary blue (kept name for canvas script) */
+    --teal-deep:#1B5C93;
+    --violet:#6C5CD3;        /* accent: tags */
+    --coral:#D96A4F;         /* accent: kickers, section dashes */
+    --mint:#0E8F7C;          /* accent: stats, availability */
+    --line:#D3DEE9;
+    --maxw:960px;
+    --shadow:0 1px 2px rgba(27,60,90,.05), 0 10px 28px rgba(27,60,90,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',system-ui,sans-serif;
+    font-size:16.5px; line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .15s,color .15s}
+  a:hover{border-bottom-color:var(--teal)}
+  a:focus-visible{outline:2px solid var(--violet);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;background:color-mix(in srgb, var(--bg) 85%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+  .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .nav-name{font-family:'Spectral',serif;font-weight:600;font-size:1.05rem;color:var(--ink)}
+  .nav-links{display:flex;gap:22px;font-family:'IBM Plex Mono',monospace;font-size:.78rem;letter-spacing:.04em}
+  .nav-links a{color:var(--ink-soft)}
+  .nav-links a:hover{color:var(--teal)}
+  @media(max-width:560px){.nav-links{gap:12px;font-size:.7rem}}
+
+  /* ---------- hero ---------- */
+  header{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#E9F1F9 0%,var(--bg) 100%)}
+  #lattice{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .hero-inner{position:relative;max-width:var(--maxw);margin:0 auto;padding:96px 24px 84px;pointer-events:none}
+  .hero-inner a, .hero-inner .cta{pointer-events:auto}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.98rem;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:18px;font-weight:500}
+  .eyebrow::before{content:"- ";color:var(--coral)}
+  .eyebrow strong{font-weight:600;color:var(--teal-deep);letter-spacing:.03em}
+  h1{font-family:'Spectral',serif;font-weight:600;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.01em;max-width:15em}
+  h1 em{font-style:italic;font-weight:400;color:var(--teal)}
+  .hero-sub{margin-top:20px;max-width:37em;color:var(--ink);font-size:1.06rem}
+  .hero-links{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+  .cta{font-family:'IBM Plex Mono',monospace;font-size:.82rem;padding:10px 18px;border:1px solid color-mix(in srgb, var(--teal) 55%, transparent);border-radius:8px;color:var(--teal-deep);background:color-mix(in srgb, var(--card) 78%, transparent);transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
+  .cta:hover{background:var(--teal);color:#fff;border-color:var(--teal);border-bottom-color:var(--teal);box-shadow:var(--shadow)}
+  .cta.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .cta.primary:hover{background:var(--teal-deep);border-color:var(--teal-deep)}
+  .avail{display:inline-block;margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.03em;color:var(--mint);background:color-mix(in srgb, var(--mint) 8%, transparent);border:1px solid color-mix(in srgb, var(--mint) 30%, transparent);border-radius:999px;padding:6px 15px}
+  .avail::before{content:"●";color:var(--mint);margin-right:8px;font-size:.6rem;vertical-align:1px}
+  .hero-note{margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink-soft);opacity:.75}
+  @media (prefers-reduced-motion: reduce){ .hero-note{display:none} }
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0;border-bottom:1px solid var(--line)}
+  section:nth-of-type(even){background:var(--bg-soft)}
+  .sec-label{font-family:'IBM Plex Mono',monospace;font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+  .sec-label::before{content:"- ";color:var(--coral)}
+  h2{font-family:'Spectral',serif;font-weight:600;font-size:clamp(1.55rem,3vw,1.9rem);margin-bottom:14px;letter-spacing:-.005em}
+  .sec-intro{max-width:40em;color:var(--ink-soft);margin-bottom:32px;font-size:.98rem}
+
+  /* research cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:10px;padding:26px 24px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+  .card:nth-child(2){border-top-color:var(--violet)}
+  .card:nth-child(3){border-top-color:var(--mint)}
+  .card h3{font-family:'Spectral',serif;font-weight:600;font-size:1.15rem;line-height:1.35}
+  .card p{font-size:.95rem;color:var(--ink-soft)}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:12px}
+  .tag{font-family:'IBM Plex Mono',monospace;font-size:.7rem;letter-spacing:.03em;color:var(--violet);background:color-mix(in srgb, var(--violet) 8%, transparent);border:1px solid color-mix(in srgb, var(--violet) 25%, transparent);border-radius:5px;padding:2px 8px}
+
+  /* ---------- projects ---------- */
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);box-shadow:var(--shadow)}
+  .proj + .proj{margin-top:26px}
+  .proj-media{background:linear-gradient(160deg,#E4EDF6,#DDE8F3);border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;min-height:220px}
+  .proj-media img{width:100%;height:100%;object-fit:cover;display:block}
+  .proj-media .ascii{font-family:'IBM Plex Mono',monospace;font-size:.7rem;line-height:1.5;color:var(--teal-deep);white-space:pre;padding:20px;opacity:.9}
+  .proj-body{padding:26px 28px;display:flex;flex-direction:column;gap:10px}
+  .proj-body h3{font-family:'Spectral',serif;font-weight:600;font-size:1.25rem;line-height:1.3}
+  .proj-kicker{font-family:'IBM Plex Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--coral)}
+  .proj-body p{font-size:.95rem;color:var(--ink-soft)}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .stat{font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--mint);background:color-mix(in srgb, var(--mint) 7%, transparent);border:1px solid color-mix(in srgb, var(--mint) 25%, transparent);border-radius:5px;padding:3px 9px}
+  .proj-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:auto;padding-top:12px;font-family:'IBM Plex Mono',monospace;font-size:.8rem}
+  .proj-links a::after{content:" ↗"}
+  @media(max-width:700px){
+    .proj{grid-template-columns:1fr}
+    .proj-media{border-right:none;border-bottom:1px solid var(--line);min-height:170px}
+  }
+
+  /* ---------- experience ---------- */
+  .xp{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line)}
+  .xp:last-of-type{border-bottom:1px solid var(--line)}
+  .xp-when{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.03em;color:var(--teal);padding-top:4px}
+  .xp-role{font-weight:600;font-size:1.02rem}
+  .xp-org{font-size:.9rem;color:var(--ink-soft)}
+  .xp-desc{font-size:.93rem;color:var(--ink-soft);margin-top:6px;max-width:44em}
+  .xp .tags{padding-top:10px}
+  @media(max-width:560px){.xp{grid-template-columns:1fr;gap:4px}}
+  .edu-line{margin-top:26px;font-size:.93rem;color:var(--ink-soft);max-width:46em}
+  .edu-line b{color:var(--ink)}
+
+  /* publications */
+  .pub{display:grid;grid-template-columns:110px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+  .pub:last-of-type{border-bottom:1px solid var(--line)}
+  .pub-venue{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.03em;color:var(--coral);padding-top:3px}
+  .pub-title{font-weight:600;font-size:.98rem}
+  .pub-authors{font-size:.88rem;color:var(--ink-soft);margin-top:3px}
+  .pub-authors b{color:var(--ink);font-weight:600}
+  @media(max-width:560px){.pub{grid-template-columns:1fr;gap:4px}}
+  .pub-more{margin-top:20px;font-family:'IBM Plex Mono',monospace;font-size:.8rem}
+
+  /* toolbox */
+  .tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+  .tool-group{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;box-shadow:var(--shadow)}
+  .tool-group h3{font-family:'IBM Plex Mono',monospace;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+  .tool-group p{font-size:.92rem;color:var(--ink-soft)}
+  .tool-proof{margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:.72rem;color:var(--ink-soft)}
+  .tool-proof::before{content:"→ ";color:var(--coral)}
+
+  /* footer */
+  footer{padding:70px 0 60px}
+  footer h2{margin-bottom:14px}
+  .foot-links{display:flex;flex-wrap:wrap;gap:20px;margin-top:22px;font-family:'IBM Plex Mono',monospace;font-size:.85rem}
+  .foot-fine{margin-top:48px;font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--ink-soft);opacity:.7}
+</style>
+</head>
+<body>
+
+<nav aria-label="Site">
+  <div class="nav-inner">
+    <span class="nav-name">Tian Sang</span>
+    <div class="nav-links">
+      <a href="#research">key-research</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#publications">papers</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow"><strong>MS Computer Science</strong> · <strong>PhD candidate</strong>, Materials Science · USC</p>
+    <h1>Deep Learning for <em>Molecular Dynamics at Scale</em>.</h1>
+    <p class="hero-sub">
+      I build machine-learned interatomic potentials, deep RL agents for molecular dynamics,
+      and the open-source tooling around them.
+    </p>
+    <div class="hero-links">
+      <a class="cta primary" href="mailto:tians@usc.edu">Email me</a>
+      <a class="cta" href="https://github.com/tians302" rel="me">GitHub</a>
+      <a class="cta" href="https://scholar.google.com/citations?user=d64zlpQAAAAJ&inst=7943137549644843768">Scholar</a>
+      <a class="cta" href="https://www.linkedin.com/in/tian-erika-sang/" rel="me">LinkedIn</a>
+      <a class="cta" href="Tian_Sang_Resume.pdf">Resume</a>
+    </div>
+    <br>
+    <span class="avail">Open to 2027 intern/full-time roles in ML engineering &amp; research</span>
+    <p class="hero-note">Move your cursor across the lattice to perturb it.</p>
+  </div>
+</header>
+
+<main>
+  <section id="research">
+    <div class="wrap">
+      <p class="sec-label">Key-research</p>
+      <h2> Simulation beyond DFT's limits</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Fine-tuning foundation ML interatomic potentials</h3>
+          <p>Fine-tuning foundation MLIPs on DFT data to extend simulation length- and time-scales,
+          benchmarked on NEB barriers and phonon dispersions.</p>
+          <div class="tags"><span class="tag">MLIP</span><span class="tag">VASP</span><span class="tag">PyTorch</span><span class="tag">phonons</span></div>
+        </div>
+        <div class="card">
+          <h3>Topological defects in YMnO₃</h3>
+          <p>Allegro equivariant potentials trained on AIMD, custom defect detection, and diffuse
+          neutron scattering experiments I designed and ran at the Spallation Neutron Source.</p>
+          <div class="tags"><span class="tag">DFT</span><span class="tag">Allegro</span><span class="tag">Condensed matter physics</span><span class="tag">Computational physics</span><span class="tag">Defect detection</span><span class="tag">Neutron Experiment</span></div>
+        </div>
+        <div class="card">
+          <h3>Deep RL for long-time molecular dynamics</h3>
+          <p>Reactive MD + deep RL + transition state theory to discover diffusion pathways beyond
+          direct-MD timescales. Published in <i>JPCL</i> and at NeurIPS ML4PS.</p>
+          <div class="tags"><span class="tag">deep RL</span><span class="tag">RXMD</span><span class="tag">NEB</span><span class="tag">HPC</span><span class="tag">Transition state theory</span><span class="tag">Molecular dynamics</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <p class="sec-label">Open source</p>
+      <h2>Projects</h2>
+      <p class="sec-intro">Working code you can run - docs, honest benchmarks, and tests included.</p>
+
+      <article class="proj">
+        <div class="proj-media">
+          <img src="assets/bts_detection.png" alt="Soccer broadcast frame with YOLOv8 detections: players labeled magenta, goalkeeper cyan, referee yellow" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <p class="proj-kicker">GNN · LSTM · Computer vision · Team of 3</p>
+          <h3>BTS: soccer analytics from broadcast video</h3>
+          <p>Turns single-camera broadcast footage into player analytics: YOLOv8 detection,
+          homography to a bird's-eye pitch view, SigLIP + K-means team classification. I built
+          the GCN that infers positions of off-frame players and the per-player LSTMs that
+          forecast trajectories.</p>
+          <div class="stats">
+            <span class="stat">&gt;90% mAP50 detection</span>
+            <span class="stat">GCN recovers ~3 missing players/frame</span>
+            <span class="stat">LSTM: 8 past → 4 future frames</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/tians302/bts-gnn">code (GNN)</a>
+            <a href="https://github.com/anikeya9/bts-soccer-vision">vision pipeline</a>
+            <a href="https://github.com/tians302/bts-gnn/blob/main/docs/final_report.pdf">report</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-media">
+          <img src="assets/minimap_training.gif" alt="Animation of an RL agent learning transition pathways on the Muller-Brown potential energy surface" loading="lazy">
+        </div>
+        <div class="proj-body">
+          <p class="proj-kicker">Deep RL · from scratch</p>
+          <h3>mini-MAP: RL pathfinding on a potential energy surface</h3>
+          <p>Laptop-scale demo of our <i>JPCL</i> 2024 MAP framework: a REINFORCE policy discovers
+          low-barrier transition pathways on the Muller-Brown surface, benchmarked against NEB.
+          Policy gradients implemented from scratch in NumPy.</p>
+          <div class="stats">
+            <span class="stat">RL barrier 108.1 vs NEB 104.8 (true 106.0)</span>
+            <span class="stat">CPU-only · runs in &lt;1 min</span>
+            <span class="stat">NumPy + Matplotlib only</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/tians302/mini-map">code</a>
+            <a href="https://doi.org/10.1021/acs.jpclett.4c00438">paper</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-media">
+          <div class="ascii" aria-hidden="true">Q: 皮卡丘的属性是什么？
+Q: フシギダネの説明を教えて
+Q: What is Pikachu called
+   in Japanese?
+
+CSVs ─build_corpus─▶ 4,100 docs
+        │
+  BM25 ─┴─ BGE-M3
+  (sparse)  (dense)
+        │
+   cross-lingual RAG</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-kicker">RAG · Multilingual NLP</p>
+          <h3>pkm-rag: cross-lingual retrieval-augmented QA</h3>
+          <p>Fully local cross-lingual RAG over the Pokédex in English, Japanese, and Chinese:
+          hybrid BM25 + BGE-M3 retrieval, contrastive embedder fine-tuning, and a cross-lingual
+          eval harness. No cloud APIs.</p>
+          <div class="stats">
+            <span class="stat">4,100 docs · 4 locales</span>
+            <span class="stat">hybrid BM25 + dense retrieval</span>
+            <span class="stat">embedder fine-tuning + eval harness</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/tians302/pkm-rag">code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-media">
+          <div class="ascii" aria-hidden="true">generate ▶ label ▶ split
+        ▶ fine-tune ▶ benchmark
+
+MACE-MP-0 ──▶ fine-tuned
+   │              │
+   ▼              ▼
+ energy/force · phonons
+ MD stability · OOD stress</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-kicker">Fine-tuning · Evaluation</p>
+          <h3>mlip-finetune-bench: honest benchmarks for fine-tuned potentials</h3>
+          <p>End-to-end pipeline: fine-tunes MACE-MP-0 on self-generated DFT data for MgO, then
+          benchmarks phonon dispersions, MD stability, and out-of-distribution behavior -
+          reporting where the model breaks, not just where it shines.</p>
+          <div class="stats">
+            <span class="stat">config-driven, resumable pipeline</span>
+            <span class="stat">learning-curve sweeps (50→400 configs)</span>
+            <span class="stat">OOD failure analysis</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/tians302/mlip-finetune-bench">code</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj">
+        <div class="proj-media">
+          <div class="ascii" aria-hidden="true">$ vsk status
+4 job(s): 1 CG, 2 PD, 1 R
+  8812344  relax_ymno3  CG
+  ◀── check with 'vsk stuck'
+
+$ vsk stuck --cluster CARC
+drafting admin ticket…
+
+$ vsk advise --nodes 4
+NCORE=16  NPAR=8</div>
+        </div>
+        <div class="proj-body">
+          <p class="proj-kicker">CLI · HPC infrastructure</p>
+          <h3>vasp-slurm-kit: a survival kit for VASP on SLURM</h3>
+          <p>Detects jobs stuck in <code>CG</code> and drafts the admin ticket, bulk-cancels by
+          glob with dry-run as the default, and recommends NCORE/NPAR/KPAR. Pure Python stdlib,
+          born from real incidents on ALCF Polaris and USC CARC.</p>
+          <div class="stats">
+            <span class="stat">zero dependencies</span>
+            <span class="stat">dry-run by default</span>
+            <span class="stat">pytest suite</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/tians302/vasp-slurm-kit">code</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <p class="sec-label">Experience</p>
+      <h2>Where I've worked</h2>
+
+      <div class="xp">
+        <div class="xp-when">2023 - Present</div>
+        <div>
+          <div class="xp-role">Graduate Researcher - ML for topological defects in YMnO₃</div>
+          <div class="xp-org">USC · Advisor: Prof. Priya Vashishta · DOE-funded, collaborates with Oak Ridge National Laboratory</div>
+          <p class="xp-desc">Trained Allegro equivariant potentials on AIMD, built a custom defect-detection
+          algorithm, and designed &amp; ran diffuse neutron scattering experiments on CORELLI (SNS)
+          to validate predictions. Large-scale DFT+U campaigns on ALCF Polaris and USC CARC.</p>
+          <div class="tags"><span class="tag">Allegro</span><span class="tag">DFT+U</span><span class="tag">neutron scattering</span><span class="tag">HPC</span></div>
+        </div>
+      </div>
+
+      <div class="xp">
+        <div class="xp-when">2022 - 2024</div>
+        <div>
+          <div class="xp-role">Graduate Researcher - Molecular Autonomous Pathfinder (deep RL)</div>
+          <div class="xp-org">USC · Advisors: Prof. Aiichiro Nakano, Prof. Ken-ichi Nomura</div>
+          <p class="xp-desc">Built the MAP framework (reactive MD + deep RL + transition state theory) for
+          long-time water diffusion in amorphous silica; designed the reward function. Published in
+          <i>JPCL</i> (2024) and at NeurIPS ML4PS (2023).</p>
+          <div class="tags"><span class="tag">deep RL</span><span class="tag">RXMD</span><span class="tag">reward design</span></div>
+        </div>
+      </div>
+
+      <div class="xp">
+        <div class="xp-when">2020 - 2021</div>
+        <div>
+          <div class="xp-role">Reliability Engineering &amp; Failure Analysis</div>
+          <div class="xp-org">Universal Instruments (with Cornell M.Eng.)</div>
+          <p class="xp-desc">Reliability testing and failure analysis of solder alloys (thermal cycling,
+          drop/shock, SEM cross-sections); built Python regression models predicting per-joint failure
+          probability. First-author journal paper in <i>Soldering &amp; Surface Mount Technology</i> (2023).</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">statistical modeling</span><span class="tag">industry R&amp;D</span><span class="tag">published</span></div>
+        </div>
+      </div>
+
+      <div class="xp">
+        <div class="xp-when">2016 - 2018</div>
+        <div>
+          <div class="xp-role">Undergraduate Researcher - Rogers Group</div>
+          <div class="xp-org">University of Illinois Urbana-Champaign</div>
+          <p class="xp-desc">Microfabricated wireless optoelectronic neural implants; co-authored 2 papers
+          including <i>PNAS</i> (2018).</p>
+          <div class="tags"><span class="tag">microfabrication</span><span class="tag">bioelectronics</span></div>
+        </div>
+      </div>
+
+      <p class="edu-line"><b>Education:</b> <b>M.S., Computer Science</b> + <b>Ph.D. candidate, Materials Science</b>,
+      <b>USC</b> (2021–present) · M.Eng., Materials Science, <b>Cornell</b> (4.0 GPA) · B.S., Materials
+      Science, <b>UIUC</b> (Dean's List).</p>
+      <p class="edu-line"><b>Graduate CS coursework:</b> Deep Learning (CSCI 566) · Artificial Intelligence
+      (561) · Information Retrieval &amp; Web Search (572) · Analysis of Algorithms (570) · Database
+      Systems (585) · Scientific Computing &amp; HPC (596, 653).</p>
+      <p class="edu-line"><b>Teaching:</b> TA at USC - computational materials science on HPC
+      (MASC 575, Fortran/SLURM) and physics labs (PHYS135 Physics for the Life Sciences / PHYS152  Fundamentals of Physics II: Electricity and Magnetism).</p>
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="wrap">
+      <p class="sec-label">Selected publications</p>
+      <h2>Papers &amp; talks</h2>
+
+      <div class="pub">
+        <div class="pub-venue">JPCL · 2024</div>
+        <div>
+          <div class="pub-title">Molecular Autonomous Pathfinder Using Deep Reinforcement Learning</div>
+          <div class="pub-authors">K. Nomura, A. Mishra, <b>T. Sang</b>, R. K. Kalia, A. Nakano, P. Vashishta - <i>The Journal of Physical Chemistry Letters</i></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="pub-venue">NeurIPS ML4PS · 2023</div>
+        <div>
+          <div class="pub-title">Hydrogen Diffusion through Polymer using Deep Reinforcement Learning</div>
+          <div class="pub-authors"><b>T. Sang</b>, K. Nomura, A. Nakano, R. K. Kalia, P. Vashishta - <i>NeurIPS Workshop: Machine Learning and the Physical Sciences</i></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="pub-venue">APS · 2025</div>
+        <div>
+          <div class="pub-title">Investigation of Defect Formation in YMnO₃ under Far-From-Equilibrium Conditions</div>
+          <div class="pub-authors"><b>T. Sang</b>, F. Ye, J. Yan, D. Louca, K. Nomura, R. K. Kalia, A. Nakano, P. Vashishta - <i>APS Global Physics Summit</i></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="pub-venue">ACNS · 2024</div>
+        <div>
+          <div class="pub-title">Diffuse Neutron Scattering Studies of Far-From-Equilibrium Topological Defects in YMnO₃</div>
+          <div class="pub-authors"><b>T. Sang</b>, J. Zhang, F. Ye, J. Yan, D. Louca, K. Nomura, R. K. Kalia, A. Nakano, P. Vashishta - <i>American Conference on Neutron Scattering</i></div>
+        </div>
+      </div>
+      <div class="pub">
+        <div class="pub-venue">PNAS · 2018</div>
+        <div>
+          <div class="pub-title">Wireless optoelectronic photometers for monitoring neuronal dynamics in the deep brain</div>
+          <div class="pub-authors">L. Lu, …, <b>T. Sang</b>, …, J. A. Rogers - <i>Proceedings of the National Academy of Sciences</i></div>
+        </div>
+      </div>
+
+      <p class="pub-more">12 publications &amp; presentations total → <a href="https://scholar.google.com/citations?user=d64zlpQAAAAJ&inst=7943137549644843768">full list on Google Scholar</a></p>
+    </div>
+  </section>
+
+  <section id="toolbox">
+    <div class="wrap">
+      <p class="sec-label">Toolbox</p>
+      <h2>What I can do</h2>
+      <div class="tools">
+        <div class="tool-group">
+          <h3>Deep learning</h3>
+          <p>PyTorch · deep RL (Rainbow DQN, policy gradients) · GNNs (GCN; equivariant Allegro &amp; MACE-family) · 3D CNNs · LSTMs · reward design &amp; ablation studies</p>
+          <p class="tool-proof"><a href="https://doi.org/10.1021/acs.jpclett.4c00438">MAP, <i>JPCL</i> 2024</a> · <a href="https://github.com/tians302/bts-gnn">bts-gnn</a></p>
+        </div>
+        <div class="tool-group">
+          <h3>ML at scale</h3>
+          <p>Distributed RL — async agent ensembles with prioritized replay via Ray · online training in MD environments · multi-node runs on DOE leadership machines (ALCF Polaris) &amp; USC CARC · CUDA</p>
+          <p class="tool-proof"><a href="#publications">NeurIPS ML4PS 2023 · <i>JPCL</i> 2024</a></p>
+        </div>
+        <div class="tool-group">
+          <h3>LLM &amp; retrieval</h3>
+          <p>RAG · hybrid BM25 + dense retrieval · contrastive embedding fine-tuning · multilingual NLP (EN/JA/ZH) · evaluation harnesses</p>
+          <p class="tool-proof"><a href="https://github.com/tians302/pkm-rag">pkm-rag</a></p>
+        </div>
+        <div class="tool-group">
+          <h3>Software engineering</h3>
+          <p>Python packaging (pyproject) · pytest · CLI design · Git · code review-ready repos with docs, tests, and reproducible configs</p>
+          <p class="tool-proof"><a href="https://github.com/tians302/vasp-slurm-kit">vasp-slurm-kit</a> · <a href="https://github.com/tians302/mlip-finetune-bench">mlip-finetune-bench</a></p>
+        </div>
+        <div class="tool-group">
+          <h3>Simulation &amp; HPC</h3>
+          <p>VASP (DFT, DFT+U, AIMD, noncollinear spin) · Quantum ESPRESSO · LAMMPS · RXMD · Phonopy · NEB &amp; transition state theory · SLURM · MPI · Linux</p>
+          <p class="tool-proof"><a href="#research">YMnO₃ &amp; MLIP research threads (DOE-funded)</a></p>
+        </div>
+        <div class="tool-group">
+          <h3>Experiment &amp; hardware</h3>
+          <p>Neutron scattering (CORELLI, SNS/ORNL) · diffuse scattering analysis · X-ray diffraction · SEM · microfabrication &amp; photolithography · wireless optoelectronic implants</p>
+          <p class="tool-proof"><a href="#publications">ACNS 2024 · <i>PNAS</i> 2018</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="sec-label">Contact</p>
+    <h2>Open to 2027 intern/full-time roles in ML engineering, AI research, and software engineering.</h2>
+    <div class="foot-links">
+      <a href="mailto:tians@usc.edu">tians@usc.edu</a>
+      <a href="https://github.com/tians302">github.com/tians302</a>
+      <a href="https://www.linkedin.com/in/tian-erika-sang/">linkedin</a>
+      <a href="Tian_Sang_Resume.pdf">resume (pdf)</a>
+    </div>
+    <p class="foot-fine">© 2026 Tian Sang · The hero lattice is the triangular Mn³⁺ sublattice of hexagonal YMnO₃.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const canvas = document.getElementById('lattice');
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,pts=[],mouse={x:-9999,y:-9999},raf=null,t=0;
+  const SPACING = 46, R = 2.4, JITTER = 2.2, MOUSE_R = 110, MOUSE_F = 16;
+
+  const css = getComputedStyle(document.documentElement);
+  const TEAL = css.getPropertyValue('--teal').trim() || '#2C7AB8';
+  const LINE = css.getPropertyValue('--line').trim() || '#D3DEE9';
+  const VIOLET = css.getPropertyValue('--violet').trim() || '#6C5CD3';
+
+  function build(){
+    const header = canvas.parentElement;
+    W = canvas.width = header.offsetWidth;
+    H = canvas.height = header.offsetHeight;
+    pts = [];
+    const rowH = SPACING*Math.sqrt(3)/2;
+    const rows = Math.ceil(H/rowH)+2, cols = Math.ceil(W/SPACING)+2;
+    for(let r=-1;r<rows;r++){
+      for(let c=-1;c<cols;c++){
+        const x = c*SPACING + (r%2 ? SPACING/2 : 0);
+        const y = r*rowH;
+        pts.push({x0:x, y0:y, ph:Math.random()*Math.PI*2, ph2:Math.random()*Math.PI*2, sp:0.6+Math.random()*0.8});
+      }
+    }
+  }
+
+  function pos(p){
+    let x = p.x0, y = p.y0;
+    if(!reduced){
+      x += Math.sin(t*p.sp + p.ph)*JITTER;
+      y += Math.cos(t*p.sp*0.9 + p.ph2)*JITTER;
+    }
+    const dx = x-mouse.x, dy = y-mouse.y, d = Math.hypot(dx,dy);
+    if(d < MOUSE_R && d > 0.1){
+      const f = (1 - d/MOUSE_R);
+      x += (dx/d)*f*f*MOUSE_F;
+      y += (dy/d)*f*f*MOUSE_F;
+    }
+    return [x,y];
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const coords = pts.map(pos);
+    // bonds: connect near-neighbors on the triangular lattice
+    ctx.lineWidth = 1;
+    for(let i=0;i<pts.length;i++){
+      const a = pts[i], A = coords[i];
+      for(let j=i+1;j<pts.length;j++){
+        const b = pts[j];
+        const ddx = a.x0-b.x0, ddy = a.y0-b.y0;
+        if(ddx*ddx+ddy*ddy < SPACING*SPACING*1.15){
+          const B = coords[j];
+          const md = Math.hypot((A[0]+B[0])/2 - mouse.x, (A[1]+B[1])/2 - mouse.y);
+          ctx.strokeStyle = md < MOUSE_R ? VIOLET : LINE;
+          ctx.globalAlpha = md < MOUSE_R ? 0.5 : 0.55;
+          ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke();
+        }
+      }
+    }
+    // atoms
+    ctx.globalAlpha = 1;
+    for(let i=0;i<pts.length;i++){
+      const [x,y] = coords[i];
+      const md = Math.hypot(x-mouse.x, y-mouse.y);
+      ctx.fillStyle = md < MOUSE_R ? VIOLET : TEAL;
+      ctx.globalAlpha = md < MOUSE_R ? 0.9 : 0.5;
+      ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function loop(){
+    t += 0.02;
+    draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  const header = canvas.parentElement;
+  header.addEventListener('pointermove', e=>{
+    const rect = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left; mouse.y = e.clientY - rect.top;
+    if(reduced) draw();
+  });
+  header.addEventListener('pointerleave', ()=>{ mouse.x=-9999; mouse.y=-9999; if(reduced) draw(); });
+  window.addEventListener('resize', ()=>{ build(); if(reduced) draw(); });
+
+  build();
+  if(reduced){ draw(); } else { loop(); }
+  document.addEventListener('visibilitychange', ()=>{
+    if(document.hidden && raf){ cancelAnimationFrame(raf); raf=null; }
+    else if(!document.hidden && !reduced && !raf){ loop(); }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local env / secrets (if any tooling is added later)
+.env
+.env.*
+!.env.example
+
+# Logs / temp
+*.log
+*.tmp
+.cache/
+
+# Private planning notes (not for the public site)
+Demo_Repo_Blueprint.md
+GitHub_Pages_Setup.md
