@@ -63,8 +63,10 @@
   .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:.98rem;letter-spacing:.04em;color:var(--ink-soft);margin-bottom:18px;font-weight:500}
   .eyebrow::before{content:"- ";color:var(--coral)}
   .eyebrow strong{font-weight:600;color:var(--teal-deep);letter-spacing:.03em}
-  h1{font-family:'Spectral',serif;font-weight:600;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.12;letter-spacing:-.01em;max-width:15em}
-  h1 em{font-style:italic;font-weight:400;color:var(--teal)}
+  h1{font-family:'Spectral',serif;font-weight:600;font-size:clamp(2.6rem,6.5vw,4.2rem);line-height:1.08;letter-spacing:-.015em}
+  h1 .hl{display:inline-block;border-bottom:4px solid var(--teal);padding-bottom:6px}
+  .hero-tagline{font-family:'Spectral',serif;font-weight:600;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.25;margin-top:14px;max-width:22em}
+  .hero-tagline em{font-style:italic;font-weight:400;color:var(--teal)}
   .hero-sub{margin-top:20px;max-width:37em;color:var(--ink);font-size:1.06rem}
   .hero-links{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
   .cta{font-family:'IBM Plex Mono',monospace;font-size:.82rem;padding:10px 18px;border:1px solid color-mix(in srgb, var(--teal) 55%, transparent);border-radius:8px;color:var(--teal-deep);background:color-mix(in srgb, var(--card) 78%, transparent);transition:background .15s,color .15s,border-color .15s,box-shadow .15s}
@@ -169,7 +171,8 @@
   <canvas id="lattice" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <p class="eyebrow"><strong>MS Computer Science</strong> · <strong>PhD candidate</strong>, Materials Science · USC</p>
-    <h1>Deep Learning for <em>Molecular Dynamics at Scale</em>.</h1>
+    <h1><span class="hl">Tian Sang</span></h1>
+    <p class="hero-tagline">Deep Learning for <em>Molecular Dynamics at Scale</em>.</p>
     <p class="hero-sub">
       I build machine-learned interatomic potentials, deep RL agents for molecular dynamics,
       and the open-source tooling around them.
